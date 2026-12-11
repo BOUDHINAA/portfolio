@@ -5,14 +5,26 @@
 
 @layer base {
   :root {
-    --background: 42 33% 95%; --foreground: 160 12% 13%;
-    --card: 40 33% 98%; --card-foreground: 160 12% 13%;
-    --popover: 40 33% 98%; --popover-foreground: 160 12% 13%;
-    --primary: 16 82% 43%; --primary-foreground: 0 0% 100%;
-    --secondary: 157 30% 29%; --secondary-foreground: 0 0% 100%;
-    --accent: 267 36% 46%; --accent-foreground: 0 0% 100%;
-    --muted: 40 18% 88%; --muted-foreground: 155 6% 39%;
-    --border: 40 12% 78%; --input: 40 12% 78%; --ring: 16 82% 43%;
+    --portfolio-paper: #faf8f3;
+    --portfolio-ink: #171b38;
+    --portfolio-accent: #263cdc;
+    --portfolio-cobalt: #273ee8;
+    --portfolio-coral: #ff826f;
+    --portfolio-signal: #ffe585;
+    --portfolio-lilac: #dcdcff;
+    --portfolio-muted: #505570;
+    --portfolio-line: #ddddec;
+    --portfolio-surface: #fffdf9;
+    --portfolio-radius: 22px;
+    --portfolio-ease: cubic-bezier(.22, 1, .36, 1);
+    --background: 43 41% 97%; --foreground: 232 42% 15%;
+    --card: 40 100% 99%; --card-foreground: 232 42% 15%;
+    --popover: 40 100% 99%; --popover-foreground: 232 42% 15%;
+    --primary: 233 72% 51%; --primary-foreground: 0 0% 100%;
+    --secondary: 47 100% 76%; --secondary-foreground: 232 42% 15%;
+    --accent: 240 100% 93%; --accent-foreground: 232 42% 15%;
+    --muted: 240 30% 94%; --muted-foreground: 231 17% 38%;
+    --border: 240 28% 90%; --input: 239 27% 83%; --ring: 233 72% 51%;
     --destructive: 0 70% 43%; --destructive-foreground: 0 0% 100%;
     --radius: .8rem; --font-display: 'Space Grotesk', sans-serif; --font-body: 'DM Sans', sans-serif;
     --gradient-primary: linear-gradient(120deg,hsl(var(--primary)),hsl(var(--primary)));
@@ -22,22 +34,29 @@
     --peach: #f3b89d; --lilac: #d7c8ef; --sage: #c5d6b7; --yellow: #f2d675;
   }
   .dark {
-    --background: 160 9% 10%; --foreground: 42 28% 92%;
-    --card: 160 8% 14%; --card-foreground: 42 28% 92%;
-    --popover: 160 8% 14%; --popover-foreground: 42 28% 92%;
-    --primary: 20 95% 68%; --primary-foreground: 160 12% 10%;
-    --secondary: 143 28% 70%; --secondary-foreground: 160 12% 10%;
-    --accent: 265 52% 77%; --accent-foreground: 160 12% 10%;
-    --muted: 160 7% 20%; --muted-foreground: 42 10% 66%;
-    --border: 155 6% 29%; --input: 155 6% 29%; --ring: 20 95% 68%;
+    color-scheme: dark;
+    --portfolio-paper: #13162b;
+    --portfolio-ink: #f6f2ff;
+    --portfolio-accent: #aeb8ff;
+    --portfolio-muted: #b5b9d3;
+    --portfolio-line: #363c60;
+    --portfolio-surface: #1d2240;
+    --background: 233 39% 12%; --foreground: 258 100% 97%;
+    --card: 231 38% 18%; --card-foreground: 258 100% 97%;
+    --popover: 231 38% 18%; --popover-foreground: 258 100% 97%;
+    --primary: 232 100% 84%; --primary-foreground: 233 39% 12%;
+    --secondary: 231 32% 27%; --secondary-foreground: 258 100% 97%;
+    --accent: 231 31% 29%; --accent-foreground: 258 100% 97%;
+    --muted: 232 30% 22%; --muted-foreground: 232 25% 77%;
+    --border: 231 28% 29%; --input: 231 28% 41%; --ring: 232 100% 84%;
   }
   * { @apply border-border; }
-  html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 82px; }
   body { @apply bg-background text-foreground; font-family: var(--font-body); margin:0; }
   h1,h2,h3,h4,h5,h6 { font-family: var(--font-display); }
   button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
   button { cursor: pointer; }
-  ::selection { background: var(--lilac); color: #202923; }
+  ::selection { background: var(--portfolio-signal); color: #171b38; }
   :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 5px; }
   ::-webkit-scrollbar { width: 7px; }
   ::-webkit-scrollbar-track { background: hsl(var(--background)); }

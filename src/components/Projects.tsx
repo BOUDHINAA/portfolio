@@ -1,33 +1,27 @@
+import * as Dialog from "@radix-ui/react-dialog";
+import { motion } from "framer-motion";
 import {
-  motion,
-  useInView,
-  AnimatePresence,
-  useReducedMotion,
-} from "framer-motion";
-import { useRef, useState, useEffect, useCallback } from "react";
-import { useTranslation } from "react-i18next";
-import type { LucideIcon } from "lucide-react";
-import { useDesignMotion } from "./DesignMotion";
-import AnimatedCard from "./AnimatedCard";
-
-import {
-  ExternalLink,
-  Github,
+  ArrowUpRight,
   Brain,
-  Globe,
-  Rocket,
   Briefcase,
   Building2,
-  Leaf,
-  Gamepad2,
-  X,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Code2,
+  ExternalLink,
+  Github,
+  Globe,
+  Leaf,
+  Rocket,
+  X,
+  type LucideIcon,
 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useDesignMotion } from "./DesignMotion";
+import "../projects-refresh.css";
 
-/* ─────────────────────────────────────────
-   Types
-───────────────────────────────────────── */
 type Project = {
   key: string;
   images: string[];
@@ -37,903 +31,423 @@ type Project = {
   icon: LucideIcon;
 };
 
+type CategoryKey = "websites" | "ai";
+
 type ProjectCategory = {
-  key: "websites" | "ai";
   icon: LucideIcon;
-  color: "primary" | "secondary" | "accent";
   projects: Project[];
 };
 
-type CategoryKey = "websites" | "ai";
+type GalleryDirection = -1 | 0 | 1;
+type GalleryFrame = { index: number; direction: GalleryDirection };
 
-/* ─────────────────────────────────────────
-   Data
-───────────────────────────────────────── */
+const asset = (filename: string) => `${import.meta.env.BASE_URL}${filename}`;
+
 const projectCategories: Record<CategoryKey, ProjectCategory> = {
   websites: {
-    key: "websites",
-    icon: Gamepad2,
-    color: "accent",
+    icon: Code2,
     projects: [
       {
         key: "nexits",
-        images: [
-          `${import.meta.env.BASE_URL}Nexits1.jpeg`,
-          `${import.meta.env.BASE_URL}Nexits2.jpeg`,
-          `${import.meta.env.BASE_URL}Nexits3.jpeg`,
-          `${import.meta.env.BASE_URL}Nexits4.jpeg`,
-          `${import.meta.env.BASE_URL}Nexits5.jpeg`,
-          `${import.meta.env.BASE_URL}Nexits6.jpeg`,
-          `${import.meta.env.BASE_URL}Nexits7.jpeg`,
-          `${import.meta.env.BASE_URL}Nexits8.jpeg`,
-          `${import.meta.env.BASE_URL}Nexits9.jpeg`,
-          `${import.meta.env.BASE_URL}Nexits10.jpeg`,
-          `${import.meta.env.BASE_URL}Nexits11.jpeg`,
-          `${import.meta.env.BASE_URL}Nexits12.jpeg`,
-          `${import.meta.env.BASE_URL}Nexits13.jpeg`,
-          `${import.meta.env.BASE_URL}Nexits14.jpeg`,
-        ],
-        tech: [
-          "Next.js",
-          "TypeScript",
-          "tRPC",
-          "PostgreSQL",
-          "Zod",
-          "shadcn/ui",
-        ],
+        images: [3, 4, 1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(
+          (number) => asset(`Nexits${number}.jpeg`),
+        ),
+        tech: ["Next.js", "TypeScript", "tRPC", "PostgreSQL", "Zod", "shadcn/ui"],
         github: "https://github.com/BOUDHINAA",
-        demo: "#",
         icon: Globe,
       },
       {
         key: "opportunify",
-        images: [
-          `${import.meta.env.BASE_URL}Opportunify-1.png`,
-          `${import.meta.env.BASE_URL}Opportunify-2.png`,
-          `${import.meta.env.BASE_URL}Opportunify-3.png`,
-          `${import.meta.env.BASE_URL}Opportunify-4.png`,
-          `${import.meta.env.BASE_URL}Opportunify-5.png`,
-        ],
+        images: [3, 2, 1, 4, 5].map((number) => asset(`Opportunify-${number}.png`)),
         tech: ["React", "Node.js", "Express.js", "MongoDB", "OCR"],
         github: "https://github.com/BOUDHINAA/Opportunify_FrontEnd.git",
-        demo: "#",
         icon: Briefcase,
       },
       {
         key: "dorm",
-        images: [`${import.meta.env.BASE_URL}Dorm.png`],
+        images: [asset("Dorm.png")],
         tech: ["Angular", "Spring Boot", "SQL"],
         github: "https://github.com/BOUDHINAA",
-        demo: "#",
         icon: Building2,
       },
       {
         key: "carbon",
-        images: [`${import.meta.env.BASE_URL}Carbon.png`],
+        images: [asset("Carbon.png")],
         tech: ["Laravel", "PHP", "Blade", "MySQL", "PDF Export"],
         github: "https://github.com/BOUDHINAA",
-        demo: "#",
         icon: Leaf,
       },
     ],
   },
   ai: {
-    key: "ai",
     icon: Brain,
-    color: "secondary",
     projects: [
       {
         key: "cxMaturity",
         images: [
-          `${import.meta.env.BASE_URL}EY-Simulaitor.png`,
-          `${import.meta.env.BASE_URL}Simulaitor1.png`,
-          `${import.meta.env.BASE_URL}Simulaitor2.png`,
-          `${import.meta.env.BASE_URL}Simulaitor3.png`,
-          `${import.meta.env.BASE_URL}Simulaitor4.png`,
-          `${import.meta.env.BASE_URL}Simulaitor5.png`,
+          asset("EY-Simulaitor.png"),
+          ...[1, 2, 3, 4, 5].map((number) => asset(`Simulaitor${number}.png`)),
         ],
-        tech: [
-          "Next.js",
-          "TypeScript",
-          "Gamification",
-          "UX Design",
-          "AI Workflows",
-        ],
+        tech: ["Next.js", "TypeScript", "Gamification", "UX Design", "AI Workflows"],
         github: "https://github.com/BOUDHINAA",
-        demo: "#",
         icon: Rocket,
       },
     ],
   },
 };
 
-/* ─────────────────────────────────────────
-   Color config — mode-aware
-───────────────────────────────────────── */
-const CATEGORY_COLORS = {
-  primary: {
-    bg: "bg-primary/10 dark:bg-primary/20",
-    activeBg: "bg-primary/15 dark:bg-primary/25",
-    text: "text-primary",
-    border: "border-primary/35 dark:border-primary/55",
-    activeBorder: "border-primary/50 dark:border-primary/70",
-    hover: "hover:bg-primary/15 dark:hover:bg-primary/30",
-    glow: "dark:hover:shadow-[0_0_26px_hsl(var(--primary)/0.22)]",
-  },
-  secondary: {
-    bg: "bg-secondary/10 dark:bg-secondary/20",
-    activeBg: "bg-secondary/15 dark:bg-secondary/25",
-    text: "text-secondary",
-    border: "border-secondary/35 dark:border-secondary/55",
-    activeBorder: "border-secondary/50 dark:border-secondary/70",
-    hover: "hover:bg-secondary/15 dark:hover:bg-secondary/30",
-    glow: "dark:hover:shadow-[0_0_26px_hsl(var(--secondary)/0.20)]",
-  },
-  accent: {
-    bg: "bg-accent/10 dark:bg-accent/20",
-    activeBg: "bg-accent/15 dark:bg-accent/25",
-    text: "text-accent",
-    border: "border-accent/35 dark:border-accent/55",
-    activeBorder: "border-accent/50 dark:border-accent/70",
-    hover: "hover:bg-accent/15 dark:hover:bg-accent/30",
-    glow: "dark:hover:shadow-[0_0_26px_hsl(var(--accent)/0.20)]",
-  },
-} as const;
+const categoryKeys: CategoryKey[] = ["websites", "ai"];
+const revealEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const firstFrame: GalleryFrame = { index: 0, direction: 0 };
 
-/* ─────────────────────────────────────────
-   Inline tilt handlers (replaces react-tilt)
-───────────────────────────────────────── */
-
-/* ─────────────────────────────────────────
-   Fallback preview (no images)
-───────────────────────────────────────── */
-function ProjectPreviewFallback({
-  title,
-  tech,
-  Icon,
-  accentClass,
-  previewLabel,
-}: {
+function ProjectImage({ project, frame, title }: {
+  project: Project;
+  frame: GalleryFrame;
   title: string;
-  tech: string[];
-  Icon: LucideIcon;
-  accentClass: string;
-  previewLabel: string;
 }) {
-  return (
-    <div className="relative z-10 flex h-full w-full flex-col items-center justify-center p-6 text-center">
-      <div className="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_top_left,hsl(var(--primary)/0.08),transparent_35%),radial-gradient(circle_at_bottom_right,hsl(var(--secondary)/0.08),transparent_35%)]" />
-      <div
-        className={`relative mb-4 rounded-2xl border border-border bg-card/80 p-4 ${accentClass}`}
-      >
-        <Icon size={34} />
+  const { t } = useTranslation();
+  const { still } = useDesignMotion();
+  const { index, direction } = frame;
+  const source = project.images[index];
+  const imageEntry = direction === 1 ? "inset(0 0 0 18%)" : "inset(0 18% 0 0)";
+
+  if (!source) {
+    return (
+      <div className="work-image-fallback">
+        <project.icon size={29} aria-hidden="true" />
+        <span>{t("projects.previewComingSoon")}</span>
       </div>
-      <h4 className="relative text-lg md:text-xl font-display font-bold text-foreground mb-2">
-        {title}
-      </h4>
-      <p className="relative text-sm text-muted-foreground font-body mb-4">
-        {previewLabel}
-      </p>
-      <div className="relative flex flex-wrap justify-center gap-2 max-w-xs">
-        {tech.slice(0, 4).map((item) => (
-          <span
-            key={item}
-            className="px-2.5 py-1 text-xs font-body bg-muted/60 border border-border rounded-full text-muted-foreground"
+    );
+  }
+
+  return (
+    <motion.img
+      key={source}
+      src={source}
+      alt={t("projects.imageAlt", { title, index: index + 1 })}
+      loading="lazy"
+      decoding="async"
+      initial={still || direction === 0 ? false : {
+        opacity: 0.35,
+        x: direction * 18,
+        clipPath: imageEntry,
+      }}
+      animate={{ opacity: 1, x: 0, clipPath: "inset(0 0 0 0)" }}
+      transition={{ duration: still ? 0 : 0.44, ease: revealEase }}
+    />
+  );
+}
+
+function GalleryArrows({ title, index, count, onStep, onSelect }: {
+  title: string;
+  index: number;
+  count: number;
+  onStep: (direction: -1 | 1) => void;
+  onSelect?: (index: number) => void;
+}) {
+  const { t } = useTranslation();
+
+  return (
+    <div className="work-gallery-arrows">
+      <button type="button" aria-label={t("projects.previousImageFor", { title })} onClick={() => onStep(-1)}>
+        <ChevronLeft size={16} aria-hidden="true" />
+      </button>
+      <span className={onSelect ? "sr-only" : undefined} aria-live="polite" aria-atomic="true">
+        {index + 1} / {count}
+      </span>
+      {onSelect && (
+        <span className="work-gallery-select">
+          <select
+            aria-label={t("projects.imageAlt", { title, index: index + 1 })}
+            value={index}
+            onChange={(event) => onSelect(Number(event.target.value))}
           >
-            {item}
-          </span>
-        ))}
-      </div>
+            {Array.from({ length: count }, (_, position) => (
+              <option key={position} value={position}>{position + 1} / {count}</option>
+            ))}
+          </select>
+          <ChevronDown size={11} aria-hidden="true" />
+        </span>
+      )}
+      <button type="button" aria-label={t("projects.nextImageFor", { title })} onClick={() => onStep(1)}>
+        <ChevronRight size={16} aria-hidden="true" />
+      </button>
     </div>
   );
 }
 
-/* ─────────────────────────────────────────
-   Image dots strip
-───────────────────────────────────────── */
-function ImageDots({
-  total,
-  current,
-  colorClass,
-  onSelect,
-}: {
-  total: number;
-  current: number;
-  colorClass: string;
-  onSelect: (i: number) => void;
+function GalleryDots({ title, index, count, onSelect }: {
+  title: string;
+  index: number;
+  count: number;
+  onSelect: (index: number) => void;
 }) {
+  const { t } = useTranslation();
+
   return (
-    <div className="flex justify-center">
-      <div className="flex gap-1.5 rounded-full bg-background/75 dark:bg-background/35 backdrop-blur-md px-3 py-2 border border-border max-w-full overflow-x-auto">
-        {Array.from({ length: total }).map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onSelect(i);
-            }}
-            className={`rounded-full transition-all duration-250 shrink-0 ${
-              i === current
-                ? `h-2 w-5 ${colorClass}`
-                : "h-2 w-2 bg-foreground/20 hover:bg-foreground/35"
-            }`}
-            aria-label={`Image ${i + 1}`}
-          />
-        ))}
-      </div>
+    <div className="work-gallery-dots">
+      {Array.from({ length: count }, (_, imageIndex) => (
+        <button
+          key={imageIndex}
+          type="button"
+          aria-label={t("projects.showImageFor", { title, index: imageIndex + 1 })}
+          aria-current={imageIndex === index ? "true" : undefined}
+          onClick={() => onSelect(imageIndex)}
+        />
+      ))}
     </div>
   );
 }
 
-/* ─────────────────────────────────────────
-   Main component
-───────────────────────────────────────── */
+function ProjectTags({ tech }: { tech: string[] }) {
+  return (
+    <ul className="work-tags">
+      {tech.map((technology) => <li key={technology}>{technology}</li>)}
+    </ul>
+  );
+}
+
 export default function Projects() {
   const { t } = useTranslation();
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const systemReducedMotion = useReducedMotion();
   const { still } = useDesignMotion();
-  const prefersReducedMotion = systemReducedMotion || still;
-
-  const [activeCategory, setActiveCategory] = useState<CategoryKey>("websites");
-  const [imageIndexes, setImageIndexes] = useState<Record<string, number>>({});
+  const [activeCategory, setActiveCategory] = useState<CategoryKey>(
+    () => window.location.hash === "#ai" ? "ai" : "websites",
+  );
+  const [galleryFrames, setGalleryFrames] = useState<Record<string, GalleryFrame>>({});
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
+  const detailTrigger = useRef<HTMLButtonElement | null>(null);
 
-  /* Hash-based tab sync */
   useEffect(() => {
-    const sync = () =>
+    const syncCategory = () => {
       setActiveCategory(window.location.hash === "#ai" ? "ai" : "websites");
-    sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+    };
+    window.addEventListener("hashchange", syncCategory);
+    return () => window.removeEventListener("hashchange", syncCategory);
   }, []);
 
-  /* Lock body scroll when modal open */
-  useEffect(() => {
-    if (!selectedProject) return;
-    const previousFocus = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = selectedProject ? "hidden" : "";
-    const frame = requestAnimationFrame(() => dialogRef.current?.focus());
-    const trapFocus = (event: KeyboardEvent) => {
-      if (event.key !== "Tab" || !dialogRef.current) return;
-      const controls = Array.from(dialogRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex="0"]'));
-      const first = controls[0];
-      const last = controls[controls.length - 1];
-      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
-        event.preventDefault(); last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault(); first?.focus();
-      }
-    };
-    document.addEventListener("keydown", trapFocus);
-    return () => {
-      cancelAnimationFrame(frame);
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", trapFocus);
-      previousFocus?.focus({ preventScroll: true });
-    };
-  }, [selectedProject]);
-
-  /* Keyboard navigation */
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setSelectedProject(null);
-        return;
-      }
-      if (!selectedProject || selectedProject.images.length <= 1) return;
-      if (e.key === "ArrowRight")
-        navigate(selectedProject.key, selectedProject.images.length, 1);
-      if (e.key === "ArrowLeft")
-        navigate(selectedProject.key, selectedProject.images.length, -1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [selectedProject]);
-
-  const navigate = useCallback((key: string, total: number, dir: 1 | -1) => {
-    setImageIndexes((prev) => ({
-      ...prev,
-      [key]: ((prev[key] ?? 0) + dir + total) % total,
+  function stepImage(project: Project, direction: -1 | 1) {
+    const count = project.images.length;
+    setGalleryFrames((current) => ({
+      ...current,
+      [project.key]: {
+        index: ((current[project.key]?.index ?? 0) + direction + count) % count,
+        direction,
+      },
     }));
-  }, []);
+  }
 
-  const setImg = useCallback((key: string, i: number) => {
-    setImageIndexes((prev) => ({ ...prev, [key]: i }));
-  }, []);
+  function selectImage(project: Project, index: number) {
+    setGalleryFrames((current) => {
+      const currentIndex = current[project.key]?.index ?? 0;
+      if (index === currentIndex) return current;
+      return { ...current, [project.key]: { index, direction: index > currentIndex ? 1 : -1 } };
+    });
+  }
 
-  const activeCat = projectCategories[activeCategory];
-  const activeColors = CATEGORY_COLORS[activeCat.color];
-  const selImgIdx = selectedProject
-    ? (imageIndexes[selectedProject.key] ?? 0)
-    : 0;
+  const selectedTitle = selectedProject ? t(`projects.items.${selectedProject.key}.title`) : "";
+  const selectedFrame = selectedProject ? galleryFrames[selectedProject.key] ?? firstFrame : firstFrame;
 
   return (
-    <section
-      id="projects"
-      className="studio-projects relative"
-      ref={ref}
-    >
-      <span id="ai" className="absolute top-0" aria-hidden="true" />
-      {/* Backgrounds */}
-      <div className="absolute inset-0 cyber-grid opacity-10 dark:opacity-15 pointer-events-none" />
-      <div className="absolute inset-0 dot-grid opacity-25 dark:opacity-15 pointer-events-none" />
-
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="section-eyebrow"><span>02 / {t("nav.projects")}</span><span>{t("studio.workCaption")}</span></div>
-        {/* Heading */}
+    <section id="projects" className="work-showcase" aria-labelledby="work-heading">
+      <span id="ai" className="work-ai-anchor" aria-hidden="true" />
+      <div className="section-shell">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55 }}
-          className="project-heading"
+          className="work-heading"
+          initial={still ? false : { opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: revealEase }}
         >
-          <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">
-            <span className="text-foreground">
-              {t("projects.sectionTitleFirst")}{" "}
-            </span>
-            <span className="gradient-text-secondary dark:text-glow-secondary">
-              {t("projects.sectionTitleLast")}
-            </span>
+          <h2 id="work-heading">
+            {t("projects.sectionTitleFirst")} <em>{t("projects.sectionTitleLast")}</em>
           </h2>
-          <p className="text-muted-foreground font-body text-base md:text-lg max-w-2xl mx-auto">
-            {t("projects.sectionSubtitle")}
-          </p>
+          <p>{t("projects.sectionSubtitle")}</p>
         </motion.div>
 
-        {/* Category tabs */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="project-filters flex overflow-x-auto pb-2"
-        >
-          {(Object.keys(projectCategories) as CategoryKey[]).map((key) => {
-            const cat = projectCategories[key];
-            const colors = CATEGORY_COLORS[cat.color];
-            const active = activeCategory === key;
-            const Icon = cat.icon;
+        <div className="work-filters" role="group" aria-label={t("nav.projects")}>
+          {categoryKeys.map((category) => {
+            const { icon: Icon, projects } = projectCategories[category];
+            const active = category === activeCategory;
 
             return (
-              <motion.button
-                key={key}
-                onClick={() => setActiveCategory(key)}
+              <button
+                key={category}
+                type="button"
                 aria-pressed={active}
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.96 }}
-                className={`flex shrink-0 items-center gap-2.5 px-5 md:px-6 py-3 rounded-xl font-display font-semibold
-                            transition-all duration-250 border backdrop-blur-md
-                            ${
-                              active
-                                ? `${colors.activeBg} ${colors.text} ${colors.activeBorder} shadow-md`
-                                : `bg-card/55 text-muted-foreground hover:text-foreground border-border/70 shadow-sm`
-                            } ${colors.glow}`}
+                onClick={() => setActiveCategory(category)}
               >
-                <Icon size={18} />
-                <span>{t(`projects.categories.${key}.title`)}</span>
-                <span
-                  className={`text-[11px] px-2 py-0.5 rounded-full font-body
-                                  ${active ? "bg-background/25" : "bg-muted/60"}`}
-                >
-                  {cat.projects.length}
-                </span>
-              </motion.button>
+                {active && <motion.span
+                  className="work-filter-active"
+                  layoutId={still ? undefined : "work-filter-active"}
+                  transition={{ duration: still ? 0 : 0.35, ease: revealEase }}
+                  aria-hidden="true"
+                />}
+                <Icon size={16} aria-hidden="true" />
+                <span>{t(`projects.categories.${category}.title`)}</span>
+                <span className="work-filter-count">{projects.length}</span>
+              </button>
             );
           })}
-        </motion.div>
+        </div>
 
-
-        <motion.div
-          key={activeCategory}
-          initial={{ opacity: 0, x: -16 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.28 }}
-          className="project-category-heading"
-        >
-          <h3
-            className={`text-xl md:text-2xl font-display font-bold ${activeColors.text}`}
-          >
-            {t(`projects.categories.${activeCategory}.title`)}
-          </h3>
-          <p className="text-sm text-muted-foreground font-body mt-0.5">
-            {t(`projects.categories.${activeCategory}.subtitle`)}
-          </p>
-        </motion.div>
-
-
-        <div className="project-grid">
-          {activeCat.projects.map((project, index) => {
-            const colors = CATEGORY_COLORS[activeCat.color];
-            const Icon = project.icon;
-            const hasImages = project.images.length > 0;
-            const hasMany = project.images.length > 1;
-            const curIdx = imageIndexes[project.key] ?? 0;
-            const curImg = hasImages ? project.images[curIdx] : "";
-            const hasGithub = !!project.github && project.github !== "#";
-            const hasDemo = !!project.demo && project.demo !== "#";
+        <div className="work-grid">
+          {projectCategories[activeCategory].projects.map((project, position) => {
+            const frame = galleryFrames[project.key] ?? firstFrame;
+            const { index } = frame;
+            const count = project.images.length;
             const title = t(`projects.items.${project.key}.title`);
-            const shortDesc = t(
-              `projects.items.${project.key}.shortDescription`,
-            );
-
 
             return (
-              <motion.div
+              <motion.article
                 key={project.key}
-                initial={{ opacity: 0, y: 40 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.8, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className={position === 0 ? "work-card work-card-featured" : "work-card"}
+                data-project={project.key}
+                initial={still ? false : "hidden"}
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.11 }}
+                variants={{
+                  hidden: { opacity: 0, y: 26 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.7, delay: still ? 0 : position * 0.065, ease: revealEase },
+                  },
+                }}
               >
-                <AnimatedCard className="project-motion-card">
-                  <article
-                    onClick={(event) => { event.currentTarget.focus({ preventScroll: true }); setSelectedProject(project); }}
-                    onKeyDown={(e) => {
-                      if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
-                        e.preventDefault();
-                        setSelectedProject(project);
-                      }
+                <div className="work-cover">
+                  <span className="work-cover-orbit" aria-hidden="true" />
+                  <motion.div
+                    className="work-cover-stage"
+                    variants={still ? undefined : {
+                      hidden: { scale: 0.84, rotate: -4 },
+                      visible: {
+                        scale: 1,
+                        rotate: 0,
+                        transition: { type: "spring", stiffness: 150, damping: 18, delay: 0.09 + position * 0.065 },
+                      },
                     }}
-                    tabIndex={0}
-                    className={`project-card group relative h-full glass-card rounded-3xl overflow-hidden
-                                border border-border/70
-                                ${colors.glow}
-                                bg-card/85 backdrop-blur-xl cursor-pointer
-                                shadow-[var(--shadow-card)]
-                                hover:shadow-[var(--shadow-card-hover)]
-                                hover:border-[hsl(var(--primary)/0.30)]
-                                transition-all duration-300
-                                focus:outline-none focus:ring-2 focus:ring-primary/40`}
                   >
-                    {/* Image panel */}
-                    <div className="project-image-panel relative">
-                      {hasMany && <img className="project-back-sheet" src={project.images[(curIdx + 1) % project.images.length]} alt="" aria-hidden="true" loading="lazy" />}
-                      <span className="project-preview-label" aria-hidden="true">0{index + 1} — {project.tech[0]}</span>
-                      <div
-                        className="project-screen relative h-full w-full rounded-2xl border border-border/60
-                                      bg-gradient-to-br from-muted via-card to-muted/70 overflow-hidden light-panel"
-                      >
-                        {hasImages ? (
-                          <>
-                            <AnimatePresence mode="wait">
-                              <motion.img
-                                key={`${project.key}-${curIdx}`}
-                                src={curImg}
-                                alt={`${title} screenshot ${curIdx + 1}`}
-                                loading="lazy"
-                                decoding="async"
-                                initial={
-                                  prefersReducedMotion ? false : { opacity: 0 }
-                                }
-                                animate={{ opacity: 1 }}
-                                exit={
-                                  prefersReducedMotion
-                                    ? undefined
-                                    : { opacity: 0 }
-                                }
-                                transition={{ duration: 0.3 }}
-                                className="relative z-10 w-full h-full object-contain p-3
-                                           transition-all duration-300
-                                           group-hover:scale-[1.02]"
-                              />
-                            </AnimatePresence>
-
-                            {/* Bottom vignette */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-background/25 via-transparent to-transparent pointer-events-none" />
-
-                            {/* Prev / Next arrows */}
-                            {hasMany && (
-                              <>
-                                {[
-                                  {
-                                    dir: -1 as const,
-                                    side: "left-2 sm:left-3",
-                                    Icon: ChevronLeft,
-                                    label: "Prev",
-                                  },
-                                  {
-                                    dir: 1 as const,
-                                    side: "right-2 sm:right-3",
-                                    Icon: ChevronRight,
-                                    label: "Next",
-                                  },
-                                ].map(({ dir, side, Icon: Arr, label }) => (
-                                  <button
-                                    key={label}
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      navigate(
-                                        project.key,
-                                        project.images.length,
-                                        dir,
-                                      );
-                                    }}
-                                    className={`absolute ${side} top-1/2 z-30 -translate-y-1/2
-                                               w-8 h-8 rounded-full
-                                               bg-background/80 dark:bg-background/50
-                                               backdrop-blur-md border border-border
-                                               flex items-center justify-center text-foreground
-                                               opacity-0 group-hover:opacity-100 group-focus-within:opacity-100
-                                               hover:bg-background transition-opacity shadow-sm`}
-                                    aria-label={label}
-                                  >
-                                    <Arr size={15} />
-                                  </button>
-                                ))}
-                              </>
-                            )}
-                          </>
-                        ) : (
-                          <ProjectPreviewFallback
-                            title={title}
-                            tech={project.tech}
-                            Icon={Icon}
-                            accentClass={colors.text}
-                            previewLabel={t("projects.previewComingSoon")}
-                          />
-                        )}
-
-                        {/* Category icon badge */}
-                        <div
-                          className={`absolute top-3 right-3 z-20 p-2
-                                         bg-card/90 backdrop-blur-md border border-border
-                                         rounded-lg ${colors.text}`}
-                        >
-                          <Icon size={18} />
-                        </div>
-
-                        {/* Dot strip */}
-                        {hasMany && (
-                          <div className="absolute bottom-3 left-1/2 z-20 -translate-x-1/2 w-[90%]">
-                            <ImageDots
-                              total={project.images.length}
-                              current={curIdx}
-                              colorClass="bg-primary dark:bg-secondary"
-                              onSelect={(i) => setImg(project.key, i)}
-                            />
-                          </div>
-                        )}
-                      </div>
+                    <div className="work-cover-sheet" aria-hidden="true" />
+                    <div className="work-cover-screen">
+                      <ProjectImage project={project} frame={frame} title={title} />
                     </div>
+                  </motion.div>
 
-                    {/* Card body */}
-                    <div className="project-card-body relative z-10">
-                      <span className="project-number">0{index + 1} / {t(`projects.categories.${activeCategory}.title`)}</span>
-                      <h3
-                        className={`text-lg md:text-xl font-display font-bold ${colors.text} mb-2`}
-                      >
-                        {title}
-                      </h3>
-                      <p className="project-description text-muted-foreground font-body text-sm mb-4 leading-relaxed">
-                        {shortDesc}
-                      </p>
+                  {count > 1 && (
+                    <GalleryArrows
+                      title={title}
+                      index={index}
+                      count={count}
+                      onStep={(direction) => stepImage(project, direction)}
+                      onSelect={(imageIndex) => selectImage(project, imageIndex)}
+                    />
+                  )}
+                </div>
 
-                      {/* Tech badges */}
-                      <div className="flex flex-wrap gap-1.5 mb-5">
-                        {project.tech.map((tech) => (
-                          <span
-                            key={tech}
-                            className="skill-badge px-2.5 py-1 text-xs font-body rounded-full"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
+                <div className="work-card-copy">
+                  <h3>{title}</h3>
+                  <p>{t(`projects.items.${project.key}.shortDescription`)}</p>
+                  <ProjectTags tech={project.tech} />
 
-                      {/* Links */}
-                      <div className="project-card-actions flex flex-wrap gap-2.5">
-                        <button className="project-explore" type="button" onClick={(event) => { event.stopPropagation(); setSelectedProject(project); }}>{t("projects.viewProject")}<ExternalLink size={17} /></button>
-                        {hasGithub && (
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="p-2.5 bg-muted/50 border border-border rounded-xl text-muted-foreground
-                                       hover:text-foreground hover:bg-muted transition-colors"
-                            aria-label={`GitHub — ${title}`}
-                          >
-                            <Github size={18} />
-                          </a>
-                        )}
-                        {hasDemo && (
-                          <a
-                            href={project.demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className={`flex items-center gap-1.5 px-3.5 py-2.5
-                                        ${colors.bg} ${colors.text} border ${colors.border}
-                                        rounded-xl font-body font-semibold text-xs
-                                        ${colors.hover} transition-colors`}
-                          >
-                            <ExternalLink size={14} />
-                            {t("projects.viewProject")}
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                </AnimatedCard>
-              </motion.div>
+                  <div className="work-card-actions">
+                    <button
+                      className="work-open-project"
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label={`${t("projects.viewProject")} — ${title}`}
+                      onClick={(event) => {
+                        detailTrigger.current = event.currentTarget;
+                        setSelectedProject(project);
+                      }}
+                    >
+                      {t("projects.viewProject")}
+                      <ArrowUpRight size={17} aria-hidden="true" />
+                    </button>
+                    {project.github && (
+                      <a className="work-card-github" href={project.github} target="_blank" rel="noopener noreferrer" aria-label={t("projects.openGithubFor", { title })}>
+                        <Github size={18} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </motion.article>
             );
           })}
         </div>
       </div>
 
-      {/* ── Detail modal ── */}
-      <AnimatePresence>
-        {selectedProject &&
-          (() => {
-            const colors =
-              CATEGORY_COLORS[
-                projectCategories[
-                  (Object.keys(projectCategories) as CategoryKey[]).find((k) =>
-                    projectCategories[k].projects.some(
-                      (p) => p.key === selectedProject.key,
-                    ),
-                  )!
-                ].color
-              ];
-            const selImg = selectedProject.images[selImgIdx] ?? "";
-            const hasGithub =
-              !!selectedProject.github && selectedProject.github !== "#";
-            const hasDemo =
-              !!selectedProject.demo && selectedProject.demo !== "#";
-            const hasMany = selectedProject.images.length > 1;
-            const total = selectedProject.images.length;
+      <Dialog.Root open={selectedProject !== null} onOpenChange={(open) => { if (!open) setSelectedProject(null); }}>
+        {selectedProject && (
+          <Dialog.Portal>
+            <Dialog.Overlay className="work-detail-overlay" />
+            <Dialog.Content
+              className="work-detail"
+              onCloseAutoFocus={(event) => {
+                event.preventDefault();
+                detailTrigger.current?.focus({ preventScroll: true });
+              }}
+              onKeyDown={(event) => {
+                if (selectedProject.images.length < 2) return;
+                if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+                  event.preventDefault();
+                  stepImage(selectedProject, event.key === "ArrowRight" ? 1 : -1);
+                }
+              }}
+            >
+              <header className="work-detail-heading">
+                <Dialog.Title>{selectedTitle}</Dialog.Title>
+                <Dialog.Close className="work-detail-close" aria-label={t("projects.closeProjectDetails")}>
+                  <X size={20} aria-hidden="true" />
+                </Dialog.Close>
+              </header>
 
-            return (
-              <motion.div
-                className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-              >
-                {/* Backdrop */}
-                <motion.div
-                  className="absolute inset-0 bg-background/65 dark:bg-black/72 backdrop-blur-md"
-                  onClick={() => setSelectedProject(null)}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                />
-
-                {/* Panel */}
-                <motion.div
-                  ref={dialogRef}
-                  role="dialog"
-                  aria-modal="true"
-                  aria-label={t(`projects.items.${selectedProject.key}.title`)}
-                  tabIndex={-1}
-                  initial={{ opacity: 0, scale: 0.97, y: 24 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.98, y: 12 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 340,
-                    damping: 28,
-                    mass: 0.3,
-                  }}
-                  className="relative z-10 w-full sm:max-w-6xl
-                           h-[92vh] sm:h-auto sm:max-h-[88vh]
-                           overflow-hidden glass-card
-                           rounded-t-3xl sm:rounded-3xl
-                           border border-border/70
-                           bg-card/97 dark:bg-card/95
-                           shadow-[0_28px_80px_hsl(220_20%_8%/0.24)]"
-                >
-                  {/* Modal header */}
-                  <div
-                    className="sticky top-0 z-20 flex items-center justify-between
-                                px-4 md:px-6 py-3.5 border-b border-border/60
-                                bg-card/95 backdrop-blur-md"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className={`p-2 rounded-xl border border-border bg-muted/50 ${colors.text}`}
-                      >
-                        <selectedProject.icon size={20} />
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="text-base sm:text-lg md:text-xl font-display font-bold text-foreground truncate">
-                          {t(`projects.items.${selectedProject.key}.title`)}
-                        </h3>
-                        {hasMany && (
-                          <p className="text-xs text-muted-foreground font-body">
-                            {selImgIdx + 1} / {total}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(null)}
-                      className="p-2 rounded-xl border border-border bg-muted/50
-                               text-muted-foreground hover:text-foreground
-                               hover:bg-muted transition-colors shrink-0"
-                      aria-label={t("projects.closeProjectDetails")}
-                    >
-                      <X size={18} />
-                    </button>
+              <div className="work-detail-main">
+                <div className="work-detail-gallery">
+                  <div className="work-detail-image">
+                    <ProjectImage project={selectedProject} frame={selectedFrame} title={selectedTitle} />
                   </div>
-
-                  {/* Modal body */}
-                  <div
-                    className="grid lg:grid-cols-[1.2fr_0.8fr]
-                                h-[calc(92vh-60px)] sm:h-auto
-                                sm:max-h-[calc(88vh-60px)] overflow-y-auto"
-                  >
-                    {/* Left — image */}
-                    <div className="p-4 md:p-6 border-b lg:border-b-0 lg:border-r border-border/60">
-                      <div
-                        className="relative h-[240px] sm:h-[320px] md:h-[400px] w-full
-                                    rounded-2xl border border-border/60
-                                    bg-gradient-to-br from-muted via-card to-muted/70
-                                    overflow-hidden light-panel"
-                      >
-                        {selectedProject.images.length > 0 ? (
-                          <>
-                            <AnimatePresence mode="wait">
-                              <motion.img
-                                key={`modal-${selectedProject.key}-${selImgIdx}`}
-                                src={selImg}
-                                alt={`${t(`projects.items.${selectedProject.key}.title`)} screenshot ${selImgIdx + 1}`}
-                                loading="lazy"
-                                decoding="async"
-                                initial={
-                                  prefersReducedMotion ? false : { opacity: 0 }
-                                }
-                                animate={{ opacity: 1 }}
-                                exit={
-                                  prefersReducedMotion
-                                    ? undefined
-                                    : { opacity: 0 }
-                                }
-                                transition={{ duration: 0.28 }}
-                                className="relative z-10 w-full h-full object-contain p-4"
-                              />
-                            </AnimatePresence>
-
-                            <div className="absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent pointer-events-none" />
-
-                            {hasMany && (
-                              <>
-                                {[
-                                  {
-                                    dir: -1 as const,
-                                    side: "left-3 sm:left-4",
-                                    Arr: ChevronLeft,
-                                    label: "Prev",
-                                  },
-                                  {
-                                    dir: 1 as const,
-                                    side: "right-3 sm:right-4",
-                                    Arr: ChevronRight,
-                                    label: "Next",
-                                  },
-                                ].map(({ dir, side, Arr, label }) => (
-                                  <button
-                                    key={label}
-                                    type="button"
-                                    onClick={() =>
-                                      navigate(selectedProject.key, total, dir)
-                                    }
-                                    className={`absolute ${side} top-1/2 z-30 -translate-y-1/2
-                                             w-9 h-9 sm:w-10 sm:h-10 rounded-full
-                                             bg-background/80 dark:bg-background/50
-                                             backdrop-blur-md border border-border
-                                             flex items-center justify-center text-foreground
-                                             hover:bg-background/95 transition-colors shadow-md`}
-                                    aria-label={label}
-                                  >
-                                    <Arr size={17} />
-                                  </button>
-                                ))}
-                              </>
-                            )}
-                          </>
-                        ) : (
-                          <ProjectPreviewFallback
-                            title={t(
-                              `projects.items.${selectedProject.key}.title`,
-                            )}
-                            tech={selectedProject.tech}
-                            Icon={selectedProject.icon}
-                            accentClass={colors.text}
-                            previewLabel={t("projects.previewComingSoon")}
-                          />
-                        )}
-                      </div>
-
-                      {/* Dot strip under image */}
-                      {hasMany && (
-                        <div className="mt-4">
-                          <ImageDots
-                            total={total}
-                            current={selImgIdx}
-                            colorClass="bg-primary dark:bg-secondary"
-                            onSelect={(i) => setImg(selectedProject.key, i)}
-                          />
-                        </div>
+                  {selectedProject.images.length > 1 && (
+                    <div className="work-detail-controls">
+                      <GalleryArrows
+                        title={selectedTitle}
+                        index={selectedFrame.index}
+                        count={selectedProject.images.length}
+                        onStep={(direction) => stepImage(selectedProject, direction)}
+                      />
+                      <GalleryDots
+                        title={selectedTitle}
+                        index={selectedFrame.index}
+                        count={selectedProject.images.length}
+                        onSelect={(index) => selectImage(selectedProject, index)}
+                      />
+                    </div>
+                  )}
+                </div>
+                <div className="work-detail-copy">
+                  <h3>{t("projects.overview")}</h3>
+                  <Dialog.Description>{t(`projects.items.${selectedProject.key}.description`)}</Dialog.Description>
+                  <h3>{t("projects.technologies")}</h3>
+                  <ProjectTags tech={selectedProject.tech} />
+                  {(selectedProject.github || selectedProject.demo) && (
+                    <div className="work-detail-links">
+                      {selectedProject.github && (
+                        <a href={selectedProject.github} target="_blank" rel="noopener noreferrer">
+                          <Github size={17} aria-hidden="true" /> GitHub
+                        </a>
+                      )}
+                      {selectedProject.demo && (
+                        <a href={selectedProject.demo} target="_blank" rel="noopener noreferrer">
+                          <ExternalLink size={17} aria-hidden="true" /> {t("projects.viewProject")}
+                        </a>
                       )}
                     </div>
-
-                    {/* Right — details */}
-                    <div className="p-4 md:p-6 space-y-6 lg:overflow-y-auto">
-                      <div>
-                        <h4 className="text-[10px] uppercase tracking-widest text-muted-foreground font-display mb-2">
-                          {t("projects.overview")}
-                        </h4>
-                        <p className="text-sm md:text-base leading-relaxed text-foreground font-body">
-                          {t(
-                            `projects.items.${selectedProject.key}.description`,
-                          )}
-                        </p>
-                      </div>
-
-                      <div>
-                        <h4 className="text-[10px] uppercase tracking-widest text-muted-foreground font-display mb-3">
-                          {t("projects.technologies")}
-                        </h4>
-                        <div className="flex flex-wrap gap-2">
-                          {selectedProject.tech.map((tech) => (
-                            <span
-                              key={tech}
-                              className="skill-badge px-3 py-1.5 text-sm font-body rounded-full"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-[10px] uppercase tracking-widest text-muted-foreground font-display mb-3">
-                          {t("projects.links")}
-                        </h4>
-                        <div className="flex flex-wrap gap-3">
-                          {hasGithub && (
-                            <a
-                              href={selectedProject.github}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl
-                                       border border-border bg-muted/50 text-foreground
-                                       hover:bg-muted transition-colors text-sm font-body"
-                            >
-                              <Github size={16} />
-                              GitHub
-                            </a>
-                          )}
-                          {hasDemo && (
-                            <a
-                              href={selectedProject.demo}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl
-                                        border ${colors.border} ${colors.bg} ${colors.text}
-                                        ${colors.hover} transition-colors text-sm font-body`}
-                            >
-                              <ExternalLink size={16} />
-                              {t("projects.viewProject")}
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </motion.div>
-            );
-          })()}
-      </AnimatePresence>
+                  )}
+                </div>
+              </div>
+            </Dialog.Content>
+          </Dialog.Portal>
+        )}
+      </Dialog.Root>
     </section>
   );
 }

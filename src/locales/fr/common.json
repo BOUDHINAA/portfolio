@@ -145,6 +145,26 @@
     "discover": "Découvrez mon parcours",
     "experiences": "expériences."
   },
+  "portfolio": {
+    "role": "Ingénieur logiciel full-stack",
+    "description": "Je développe des applications web faciles à utiliser et à maintenir, de l’interface au back-end.",
+    "availability": "Ouvert aux opportunités",
+    "remix": "Changer",
+    "remixLabel": "Changer les couleurs du portrait",
+    "palette": {
+      "cobalt": "Portrait cobalt sélectionné",
+      "coral": "Portrait corail sélectionné",
+      "violet": "Portrait violet sélectionné"
+    },
+    "scrollToWork": "Défiler vers les projets",
+    "workspace": "Bureau interactif",
+    "workspaceDescription": "Sélectionnez un objet sur le bureau pour explorer le portfolio.",
+    "workspaceLoading": "Chargement du bureau…",
+    "workspaceFallback": "Utilisez les boutons ci-dessous pour explorer le portfolio.",
+    "closeWorkspace": "Fermer le bureau",
+    "darkMode": "Activer le thème sombre",
+    "lightMode": "Activer le thème clair"
+  },
   "studio": {
     "intro": "Ahmed Boudhina · Ingénieur full-stack",
     "headline1": "De bonnes idées.",

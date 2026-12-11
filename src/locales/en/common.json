@@ -145,6 +145,26 @@
     "discover": "Meet the engineer",
     "experiences": "experiences."
   },
+  "portfolio": {
+    "role": "Full-stack software engineer",
+    "description": "I build web applications that are easy to use and maintain, from the first screen to the backend.",
+    "availability": "Open to opportunities",
+    "remix": "Remix",
+    "remixLabel": "Remix portrait colors",
+    "palette": {
+      "cobalt": "Cobalt portrait selected",
+      "coral": "Coral portrait selected",
+      "violet": "Violet portrait selected"
+    },
+    "scrollToWork": "Scroll to projects",
+    "workspace": "Interactive workspace",
+    "workspaceDescription": "Select an object on the desk to explore the portfolio.",
+    "workspaceLoading": "Loading the workspace…",
+    "workspaceFallback": "Use the buttons below to explore the portfolio.",
+    "closeWorkspace": "Close the workspace",
+    "darkMode": "Switch to dark mode",
+    "lightMode": "Switch to light mode"
+  },
   "studio": {
     "intro": "Ahmed Boudhina · Full-stack engineer",
     "headline1": "Good ideas.",

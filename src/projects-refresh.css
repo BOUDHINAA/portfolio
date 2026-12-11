@@ -1,0 +1,791 @@
+.work-showcase {
+  position: relative;
+  padding-block: clamp(76px, 8vw, 112px);
+  color: var(--portfolio-ink, hsl(var(--foreground)));
+  background:
+    radial-gradient(ellipse at 92% 21%, color-mix(in srgb, var(--portfolio-accent, #273ee8) 11%, transparent), transparent 39%),
+    var(--portfolio-paper, hsl(var(--background)));
+}
+
+.work-ai-anchor {
+  position: absolute;
+  top: 0;
+}
+
+.work-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.work-heading h2 {
+  max-width: 14ch;
+  font-size: clamp(3.1rem, 6.3vw, 6rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.075em;
+}
+
+.work-heading h2 em {
+  display: inline-block;
+  color: var(--portfolio-accent, hsl(var(--primary)));
+  font: italic 1.1em / 0.83 "Instrument Serif", Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.work-heading p {
+  max-width: 22rem;
+  padding-bottom: 0.2rem;
+  color: var(--portfolio-muted, hsl(var(--muted-foreground)));
+  font-size: clamp(0.96rem, 1.2vw, 1.09rem);
+  line-height: 1.6;
+}
+
+.work-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: clamp(22px, 3vw, 36px);
+}
+
+.work-filters button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52rem;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--portfolio-line, hsl(var(--border)));
+  border-radius: 100px;
+  color: var(--portfolio-muted, hsl(var(--muted-foreground)));
+  font-size: 0.79rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: left;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.work-filters button:hover,
+.work-filters button[aria-pressed="true"] {
+  color: var(--portfolio-ink, hsl(var(--foreground)));
+  border-color: var(--portfolio-accent, hsl(var(--primary)));
+}
+
+.work-filters button[aria-pressed="true"] {
+  color: #171b38;
+  border-color: transparent;
+}
+
+.work-filters button > svg {
+  flex: none;
+}
+
+.work-filter-active {
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border: 1px solid color-mix(in srgb, var(--portfolio-signal, #ffe585), #8a6b29 21%);
+  border-radius: inherit;
+  background: var(--portfolio-signal, #ffe585);
+}
+
+.work-filter-count {
+  display: grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  padding-inline: 0.26rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-size: 0.67rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(15px, 2vw, 25px);
+}
+
+.work-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: clip;
+  border: 1px solid var(--portfolio-line, hsl(var(--border)));
+  border-radius: clamp(14px, 2vw, 23px);
+  background: var(--portfolio-surface, hsl(var(--card)));
+  transition: border-color 250ms ease, box-shadow 400ms ease;
+}
+
+.work-card:is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--portfolio-line, hsl(var(--border))), var(--portfolio-accent, hsl(var(--primary))) 40%);
+  box-shadow: 0 20px 48px -23px #20289b52;
+}
+
+.work-card.work-card-featured {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.work-cover {
+  --cover-base: #334bed;
+  --cover-shade: #172cc5;
+  --cover-flare: #9d96ff;
+  --cover-stroke: #e5e3ff;
+  --cover-orbit-dot: var(--portfolio-signal, #ffe585);
+  position: relative;
+  display: grid;
+  min-height: 12rem;
+  aspect-ratio: 1.55;
+  place-items: center;
+  overflow: hidden;
+  margin: 7px 7px 0;
+  border-radius: clamp(10px, 1.5vw, 17px);
+  background:
+    radial-gradient(ellipse at 89% 85%, var(--cover-flare), transparent 67%),
+    linear-gradient(143deg, var(--cover-base), var(--cover-shade) 74%);
+}
+
+.work-cover::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: 0.35;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--cover-stroke) 0 1px, transparent 1.4px) 0 0 / 16px 16px;
+  mask-image: linear-gradient(113deg, #000, transparent 72%);
+}
+
+.work-cover::after {
+  position: absolute;
+  right: -15%;
+  bottom: -36%;
+  width: max(190px, 56%);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--cover-stroke) 44%, transparent);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  box-shadow: 0 0 0 25px color-mix(in srgb, var(--cover-stroke) 14%, transparent),
+    0 0 0 54px color-mix(in srgb, var(--cover-stroke) 11%, transparent);
+}
+
+.work-cover-orbit {
+  position: absolute;
+  inset: 17% 6% 19%;
+  border: 1px solid color-mix(in srgb, var(--cover-stroke) 64%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: rotate(-21deg);
+  transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-cover-orbit::after {
+  position: absolute;
+  top: 11%;
+  left: 12%;
+  width: clamp(9px, 1.35vw, 18px);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--cover-orbit-dot) 76%, #2b2352);
+  border-radius: 50%;
+  content: "";
+  background: var(--cover-orbit-dot);
+  box-shadow: 0 3px 10px #211d672d;
+}
+
+.work-card[data-project="opportunify"] .work-cover {
+  --cover-base: #ff826f;
+  --cover-shade: #ee6788;
+  --cover-flare: #ffc4a0;
+  --cover-stroke: #fff2db;
+  --cover-orbit-dot: #fef8ec;
+}
+
+.work-card[data-project="dorm"] .work-cover {
+  --cover-base: #b8b2fc;
+  --cover-shade: #8e87ea;
+  --cover-flare: #e9e7ff;
+  --cover-stroke: #fbf8ff;
+  --cover-orbit-dot: var(--portfolio-coral, #ff826f);
+}
+
+.work-card[data-project="carbon"] .work-cover {
+  --cover-base: #ffe585;
+  --cover-shade: #f9bd60;
+  --cover-flare: #fff4c1;
+  --cover-stroke: #fffbea;
+  --cover-orbit-dot: var(--portfolio-cobalt, #273ee8);
+}
+
+.work-card[data-project="cxMaturity"] .work-cover {
+  --cover-base: #735bf1;
+  --cover-shade: #4529bd;
+  --cover-flare: #b197ff;
+  --cover-stroke: #f2e5ff;
+  --cover-orbit-dot: var(--portfolio-coral, #ff826f);
+}
+
+.work-card-featured .work-cover {
+  min-height: clamp(19rem, 31vw, 27rem);
+  aspect-ratio: auto;
+  margin: 8px 0 8px 8px;
+}
+
+.work-cover-stage {
+  position: absolute;
+  z-index: 1;
+  inset: 10px 0;
+  display: grid;
+  place-items: center;
+}
+
+.work-cover:has(.work-gallery-arrows) .work-cover-stage {
+  bottom: 42px;
+}
+
+.work-cover-screen,
+.work-cover-sheet {
+  grid-area: 1 / 1;
+  width: 82%;
+  max-width: 680px;
+  overflow: hidden;
+  border-radius: clamp(5px, 0.7vw, 9px);
+  box-shadow: 0 14px 36px #29215a4d;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 500ms ease;
+}
+
+.work-cover-screen {
+  z-index: 1;
+  border: 1px solid #211c5429;
+  background: #edf0fc;
+  transform: translateY(3%) rotate(-2deg);
+}
+
+.work-cover-screen::before {
+  display: block;
+  height: clamp(10px, 1.2vw, 17px);
+  border-bottom: 1px solid #171b3822;
+  content: "";
+  background:
+    radial-gradient(circle, #ea8272 0 1.25px, transparent 1.7px) 5px center / 9px 8px no-repeat,
+    radial-gradient(circle, #f2bd55 0 1.25px, transparent 1.7px) 12px center / 9px 8px no-repeat,
+    radial-gradient(circle, #919df4 0 1.25px, transparent 1.7px) 19px center / 9px 8px no-repeat,
+    #f7f7ff;
+}
+
+.work-cover-screen img {
+  display: block;
+  width: 100%;
+  max-height: 12rem;
+  object-fit: contain;
+  object-position: center;
+}
+
+.work-card-featured .work-cover-screen img {
+  max-height: clamp(13rem, 20vw, 21rem);
+}
+
+.work-cover-sheet {
+  width: 78%;
+  height: 64%;
+  border: 1px solid color-mix(in srgb, var(--cover-stroke) 83%, #453f86);
+  background:
+    linear-gradient(0deg, transparent 72%, #fff6 72%),
+    color-mix(in srgb, var(--cover-flare) 40%, var(--cover-stroke));
+  transform: translate(4%, -4%) rotate(8deg);
+}
+
+.work-card:has(.work-open-project:focus-visible) .work-cover-screen {
+  transform: translateY(-2%) rotate(1deg) scale(1.045);
+}
+
+@media (hover: hover) {
+  .work-card:hover .work-cover-screen {
+    transform: translateY(-2%) rotate(1deg) scale(1.045);
+    box-shadow: 0 21px 42px #211b5659;
+  }
+
+  .work-card:hover .work-cover-sheet {
+    transform: translate(7%, -12%) rotate(13deg);
+  }
+
+  .work-card:hover .work-cover-orbit {
+    transform: rotate(-34deg) scale(1.12);
+  }
+}
+
+.work-image-fallback {
+  display: grid;
+  min-height: 9rem;
+  gap: 0.7rem;
+  place-content: center;
+  color: #313578;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.work-image-fallback svg {
+  margin-inline: auto;
+}
+
+.work-gallery-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 2px;
+  flex: none;
+  border: 1px solid var(--portfolio-line, hsl(var(--border)));
+  border-radius: 100px;
+  color: var(--portfolio-ink, hsl(var(--foreground)));
+  background: var(--portfolio-surface, hsl(var(--card)));
+}
+
+.work-cover .work-gallery-arrows {
+  position: absolute;
+  z-index: 2;
+  right: 0.65rem;
+  bottom: 0.6rem;
+  border-color: #eeecffad;
+  color: #171b38;
+  background: #faf8ff;
+}
+
+.work-gallery-arrows button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  transition: background-color 180ms ease;
+}
+
+.work-gallery-arrows button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.work-gallery-arrows span {
+  min-width: 3.1rem;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  text-align: center;
+}
+
+.work-gallery-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.work-gallery-select select {
+  min-height: 36px;
+  padding: 0 0.92rem 0 0.15rem;
+  appearance: none;
+  border-radius: 100px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.work-gallery-select select:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.work-gallery-select svg {
+  position: absolute;
+  right: 2px;
+  pointer-events: none;
+}
+
+.work-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(15px, 2.05vw, 26px);
+}
+
+.work-card-featured .work-card-copy {
+  justify-content: center;
+  padding: clamp(24px, 3.2vw, 44px);
+}
+
+.work-card-copy h3 {
+  font-size: clamp(1.31rem, 2.15vw, 1.76rem);
+  font-weight: 550;
+  line-height: 1.13;
+  letter-spacing: -0.043em;
+}
+
+.work-card-featured .work-card-copy h3 {
+  max-width: 16ch;
+  font-size: clamp(1.9rem, 3.5vw, 3.05rem);
+}
+
+.work-card-copy p {
+  margin-top: 0.75rem;
+  margin-bottom: 1.2rem;
+  color: var(--portfolio-muted, hsl(var(--muted-foreground)));
+  font-size: clamp(0.84rem, 1.15vw, 0.97rem);
+  line-height: 1.56;
+}
+
+.work-card-featured .work-card-copy p {
+  max-width: 30rem;
+  margin-top: 1rem;
+  margin-bottom: 1.35rem;
+  font-size: clamp(0.92rem, 1.35vw, 1.08rem);
+}
+
+.work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.work-tags li {
+  padding: 0.26rem 0.55rem;
+  border: 1px solid var(--portfolio-line, hsl(var(--border)));
+  border-radius: 100px;
+  color: var(--portfolio-muted, hsl(var(--muted-foreground)));
+  background: color-mix(in srgb, var(--portfolio-paper, hsl(var(--background))) 68%, transparent);
+  font-size: 0.68rem;
+  font-weight: 550;
+}
+
+.work-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1.2rem;
+  margin-top: auto;
+}
+
+.work-card-featured .work-card-actions {
+  justify-content: flex-start;
+  padding-top: 1.55rem;
+  margin-top: 0;
+}
+
+.work-open-project {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 0.48rem;
+  color: var(--portfolio-accent, hsl(var(--primary)));
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.work-open-project::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+
+.work-open-project svg {
+  flex: none;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-open-project:is(:hover, :focus-visible) svg {
+  transform: translate(3px, -3px);
+}
+
+.work-card-featured .work-open-project {
+  min-height: 45px;
+  gap: 0.75rem;
+  padding-inline: 1rem;
+  border-radius: 100px;
+  color: var(--portfolio-paper, hsl(var(--background)));
+  background: var(--portfolio-accent, hsl(var(--primary)));
+  transition: color 240ms ease, background-color 240ms ease;
+}
+
+.work-card-featured .work-open-project:is(:hover, :focus-visible) {
+  color: #171b38;
+  background: var(--portfolio-signal, #ffe585);
+}
+
+.work-card-github,
+.work-detail-close {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--portfolio-line, hsl(var(--border)));
+  border-radius: 50%;
+  color: var(--portfolio-ink, hsl(var(--foreground)));
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.work-card-github:hover,
+.work-detail-close:hover {
+  border-color: var(--portfolio-accent, hsl(var(--primary)));
+  background: color-mix(in srgb, var(--portfolio-accent, hsl(var(--primary))) 12%, transparent);
+}
+
+.work-detail-overlay {
+  position: fixed;
+  z-index: 110;
+  inset: 0;
+  background: #14162d99;
+  backdrop-filter: blur(5px);
+  animation: work-overlay-enter 230ms ease both;
+}
+
+.work-detail {
+  position: fixed;
+  z-index: 111;
+  top: 50%;
+  left: 50%;
+  width: min(70rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--portfolio-line, hsl(var(--border)));
+  border-radius: clamp(14px, 2vw, 24px);
+  color: var(--portfolio-ink, hsl(var(--foreground)));
+  background: var(--portfolio-surface, hsl(var(--card)));
+  box-shadow: 0 32px 100px #12133b55;
+  transform: translate(-50%, -50%);
+  animation: work-detail-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.work-detail-heading {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(12px, 2vw, 22px) clamp(14px, 3vw, 34px);
+  border-bottom: 1px solid var(--portfolio-line, hsl(var(--border)));
+  background: var(--portfolio-surface, hsl(var(--card)));
+}
+
+.work-detail-heading h2 {
+  font-size: clamp(1.2rem, 2.6vw, 2.05rem);
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.work-detail-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 38px);
+  padding: clamp(14px, 3vw, 34px);
+}
+
+.work-detail-image {
+  display: grid;
+  min-height: clamp(190px, 32vw, 410px);
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(10px, 2vw, 22px);
+  border: 1px solid var(--portfolio-line, hsl(var(--border)));
+  border-radius: 14px;
+  background: var(--portfolio-paper, hsl(var(--background)));
+}
+
+.work-detail-image img {
+  display: block;
+  width: 100%;
+  max-height: min(52dvh, 31rem);
+  object-fit: contain;
+}
+
+.work-detail-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.work-gallery-dots {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.work-gallery-dots button {
+  display: grid;
+  width: 25px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.work-gallery-dots button::after {
+  width: 6px;
+  height: 6px;
+  border-radius: 8px;
+  content: "";
+  background: var(--portfolio-muted, hsl(var(--muted-foreground)));
+  opacity: 0.52;
+  transition: width 200ms ease, opacity 200ms ease;
+}
+
+.work-gallery-dots button:hover::after,
+.work-gallery-dots button[aria-current="true"]::after {
+  width: 13px;
+  background: var(--portfolio-accent, hsl(var(--primary)));
+  opacity: 1;
+}
+
+.work-detail-copy {
+  display: grid;
+  align-content: start;
+}
+
+.work-detail-copy h3 {
+  margin-bottom: 0.65rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+
+.work-detail-copy p {
+  margin-bottom: 1.5rem;
+  color: var(--portfolio-muted, hsl(var(--muted-foreground)));
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.work-detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.55rem;
+}
+
+.work-detail-links a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.86rem;
+  border: 1px solid var(--portfolio-line, hsl(var(--border)));
+  border-radius: 100px;
+  color: var(--portfolio-accent, hsl(var(--primary)));
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+@keyframes work-overlay-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes work-detail-enter {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 14px)) scale(0.99); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@media (max-width: 960px) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .work-heading {
+    display: block;
+    margin-bottom: 1.3rem;
+  }
+
+  .work-heading p {
+    margin-top: 0.9rem;
+  }
+
+  .work-card.work-card-featured {
+    display: flex;
+  }
+
+  .work-card-featured .work-cover {
+    min-height: 0;
+    aspect-ratio: 1.48;
+    margin: 7px 7px 0;
+  }
+
+  .work-card-featured .work-cover-screen img {
+    max-height: 11rem;
+  }
+
+  .work-card-featured .work-card-copy {
+    padding: 23px 17px;
+  }
+
+  .work-detail-main {
+    grid-template-columns: 1fr;
+  }
+
+  .work-detail-image img {
+    max-height: 38dvh;
+  }
+}
+
+@media (max-width: 510px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-filters {
+    gap: 0.38rem;
+  }
+
+  .work-filters button {
+    gap: 0.35rem;
+    padding-inline: 0.66rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-open-project:is(:hover, :focus-visible) svg {
+    transform: none;
+  }
+
+  .work-cover-screen,
+  .work-card:is(:hover, :focus-within) .work-cover-screen {
+    transform: translateY(3%) rotate(-2deg);
+  }
+
+  .work-cover-sheet,
+  .work-card:is(:hover, :focus-within) .work-cover-sheet {
+    transform: translate(4%, -4%) rotate(8deg);
+  }
+
+  .work-cover-orbit,
+  .work-card:hover .work-cover-orbit {
+    transform: rotate(-21deg);
+  }
+
+  .work-detail,
+  .work-detail-overlay {
+    animation: none;
+  }
+}
